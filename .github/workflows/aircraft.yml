@@ -1,14 +1,14 @@
-name: Test, build, and release
+name: Aircraft sidecar
 
 on:
-  push:
-    branches: [main]
-    tags: ["v*"]
-  pull_request:
+  workflow_call:
 
 permissions:
   contents: read
-  packages: write
+
+defaults:
+  run:
+    working-directory: WDG-Aircraft-Sidecar
 
 jobs:
   test:
@@ -39,7 +39,7 @@ jobs:
         with:
           repository: gvanem/Dump1090
           ref: 252cef736d24e146545aecf7f316c289ef82b3b4
-          path: upstream-dump1090
+          path: WDG-Aircraft-Sidecar/upstream-dump1090
           persist-credentials: false
       - name: Verify and patch decoder source
         shell: pwsh
@@ -47,7 +47,7 @@ jobs:
           $expected = "252cef736d24e146545aecf7f316c289ef82b3b4"
           $actual = (git -C upstream-dump1090 rev-parse HEAD).Trim()
           if ($actual -ne $expected) { throw "Unexpected Dump1090 commit: $actual" }
-          $patch = Join-Path $env:GITHUB_WORKSPACE "windows\dump1090-sbs-only.patch"
+          $patch = (Resolve-Path "windows\dump1090-sbs-only.patch").Path
           git -C upstream-dump1090 apply --check $patch
           git -C upstream-dump1090 apply $patch
       - name: Build decoder
@@ -85,36 +85,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4
-      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
-        if: startsWith(github.ref, 'refs/tags/v')
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
-        id: meta
-        with:
-          images: ghcr.io/n30nex/canadaverse-wdg-aircraft-sidecar
-          tags: |
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
-            type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') }}
       - uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7
         with:
-          context: .
+          context: ./WDG-Aircraft-Sidecar
           platforms: linux/amd64,linux/arm64
-          push: ${{ startsWith(github.ref, 'refs/tags/v') }}
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          build-args: VERSION=${{ github.ref_name }}
-
-  required-service:
-    if: always()
-    needs: [test, windows, image]
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Require complete service build
-        run: |
-          test "${{ needs.test.result }}" = "success"
-          test "${{ needs.windows.result }}" = "success"
-          test "${{ needs.image.result }}" = "success"
+          push: false

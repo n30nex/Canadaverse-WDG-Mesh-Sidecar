@@ -1,20 +1,24 @@
-name: Test and package
+name: WiGLE Windows uploader
 
 on:
-  push:
-  pull_request:
-  workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: WiGLE-to-WDG-Windows
 
 jobs:
   test-package:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: "3.12"
 
@@ -25,7 +29,7 @@ jobs:
         shell: pwsh
         run: |
           $stage = Join-Path $env:RUNNER_TEMP 'wigle-to-wdg-windows'
-          $dist = Join-Path $env:GITHUB_WORKSPACE 'dist'
+          $dist = Join-Path $PWD 'dist'
           New-Item -ItemType Directory -Path $stage, $dist | Out-Null
           $files = @(
             '.env.example',
@@ -46,7 +50,7 @@ jobs:
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $zipPath = Join-Path $env:GITHUB_WORKSPACE 'dist\wigle-to-wdg-windows.zip'
+          $zipPath = Join-Path $PWD 'dist\wigle-to-wdg-windows.zip'
           $zip = [IO.Compression.ZipFile]::OpenRead($zipPath)
           try {
             $actual = @($zip.Entries.FullName | Sort-Object)
@@ -67,8 +71,8 @@ jobs:
             $zip.Dispose()
           }
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: wigle-to-wdg-windows-${{ github.sha }}
-          path: dist/wigle-to-wdg-windows.zip
+          path: WiGLE-to-WDG-Windows/dist/wigle-to-wdg-windows.zip
           if-no-files-found: error

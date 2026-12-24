@@ -1,13 +1,14 @@
-name: WDG Mesh Sidecar CI
+name: Mesh serial sidecar
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: Canadaverse-WDG-Mesh-Serial-Sidecar
 
 jobs:
   contract-tests:
@@ -82,15 +83,5 @@ jobs:
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: ${{ matrix.artifact }}-${{ github.sha }}
-          path: dist/*
+          path: Canadaverse-WDG-Mesh-Serial-Sidecar/dist/*
           if-no-files-found: error
-
-  required-service:
-    if: always()
-    needs: [contract-tests, firmware]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Require complete service build
-        run: |
-          test "${{ needs.contract-tests.result }}" = "success"
-          test "${{ needs.firmware.result }}" = "success"

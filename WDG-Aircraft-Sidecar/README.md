@@ -55,10 +55,14 @@ many Nooelec, RTL-SDR Blog, and generic RTL2832U receivers.
 ## Linux install
 
 ```bash
-git clone --depth 1 https://github.com/n30nex/WDG-Aircraft-Sidecar.git
-cd Canadaverse-WDG-Aircraft-Sidecar
+git clone --depth 1 https://github.com/n30nex/Canadaverse-WDG-Mesh-Sidecar.git
+cd Canadaverse-WDG-Mesh-Sidecar/WDG-Aircraft-Sidecar
 ./setup.sh
 ```
+
+Use these steps for a new installation. For an existing deployment, keep
+using its original directory and Compose project to retain the same data
+volume and secret paths.
 
 The script finds the receiver and its serial number, prompts invisibly for the
 API key, installs a narrow USB permission rule, pulls the multi-architecture

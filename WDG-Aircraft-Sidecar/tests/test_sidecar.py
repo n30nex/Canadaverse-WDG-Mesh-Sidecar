@@ -203,7 +203,7 @@ class PackagingTests(unittest.TestCase):
 
         decoder_patch = (windows / "dump1090-sbs-only.patch").read_text()
         config = (windows / "wdg-dump1090.cfg").read_text()
-        workflow = (root / ".github" / "workflows" / "ci-release.yml").read_text()
+        workflow = (root.parent / ".github" / "workflows" / "aircraft.yml").read_text()
         start_script = (windows / "Start-WDG-Aircraft-Sidecar.cmd").read_text()
         self.assertIn("WDG_SBS_ONLY", decoder_patch)
         self.assertIn("127.0.0.1", decoder_patch)

@@ -23,7 +23,7 @@ NV_DISPLAY = (ROOT / "src" / "helpers" / "ui" / "NV3001BDisplay.cpp").read_text(
 CAPTURE_TOOL = (ROOT / "tools" / "capture_screen.py").read_text(encoding="utf-8")
 WINDOWS_BACKGROUND = (ROOT / "tools" / "windows_background.ps1").read_text(encoding="utf-8")
 WINDOWS_TRAY_HOST = (ROOT / "tools" / "windows_tray_host.vbs").read_text(encoding="utf-8")
-WORKFLOW = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+WORKFLOW = (ROOT.parent / ".github" / "workflows" / "mesh-serial.yml").read_text(encoding="utf-8")
 
 SPEC = importlib.util.spec_from_file_location("wdg_mesh_bridge", ROOT / "tools" / "wdg_mesh_bridge.py")
 assert SPEC and SPEC.loader

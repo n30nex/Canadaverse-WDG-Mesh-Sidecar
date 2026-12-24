@@ -20,7 +20,7 @@ This program does not perform Wi-Fi scanning. Submit only observations you colle
 
 ## Install
 
-1. Download `wigle-to-wdg-windows.zip` from the [latest release](https://github.com/n30nex/WiGLE-to-WDG-Windows/releases/latest) and extract it somewhere permanent, such as `Documents\WiGLE-to-WDG-Windows`.
+1. Download `wigle-to-wdg-windows.zip` from the [original releases](https://github.com/n30nex/WiGLE-to-WDG-Windows/releases) and extract it somewhere permanent, such as `Documents\WiGLE-to-WDG-Windows`. From a source checkout, use the `WiGLE-to-WDG-Windows` directory.
 2. Install Python 3.10 or newer for Windows and enable **Add Python to PATH**.
 3. Double-click `setup_config.bat`.
 4. Fill in the blank `.env` file, save it, and close Notepad.

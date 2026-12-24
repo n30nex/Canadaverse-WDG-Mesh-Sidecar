@@ -13,8 +13,9 @@ Wi-Fi wardriver/Biscuit Pro -------------------------------> WDG separately
 The sidecar complements a Biscuit Pro or other Wi-Fi wardriver. It never scans
 Wi-Fi and does not need a Biscuit Manager connection.
 
-This is a standalone project. It does not replace or modify the separate
-[Wi-Fi/BLE sidecar firmware](https://github.com/n30nex/Canadaverse-WDG-Mesh-Sidecar).
+Run the commands below from `Canadaverse-WDG-Mesh-Serial-Sidecar/`.
+For a radio that uploads directly over Wi-Fi, use the separate
+[Wi-Fi/BLE sidecar firmware](../README.md#canadaverse-wdg-mesh-sidecar).
 
 ## Supported builds
 
@@ -131,7 +132,10 @@ Internet path.
 
 ## Release images
 
-GitHub Actions publishes every supported target. ESP32 targets include an app
+CI builds each target for review. Published downloads remain on the
+[serial sidecar releases page](https://github.com/n30nex/Canadaverse-WDG-Mesh-Serial-Sidecar/releases).
+Avoid the beta.1 ESP32 factory images. Beta.2 corrects their packaging.
+ESP32 targets include an app
 image and a one-file `-factory.bin`; write the factory image at address `0x0`
 for a clean USB flash. The RAK4631 target includes both Intel HEX and its
 bootloader-ready `-nrfutil.zip` package. Always choose the image whose board

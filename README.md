@@ -1,4 +1,23 @@
-# Canadaverse WDG Mesh Sidecar
+# WDG tools
+
+| What you want to do | Project directory and instructions | Source at import |
+| --- | --- | --- |
+| Send live MeshCore adverts directly over Wi-Fi | [Mesh Sidecar](#canadaverse-wdg-mesh-sidecar) in the repository root | [`92eaa93`](https://github.com/n30nex/Canadaverse-WDG-Mesh-Sidecar/commit/92eaa938a173eb14b9821d962fda7b0ed05b5d68) |
+| Connect a passive MeshCore radio to a PC over USB | [Mesh Serial Sidecar](Canadaverse-WDG-Mesh-Serial-Sidecar/README.md) | [`96a5003`](https://github.com/n30nex/Canadaverse-WDG-Mesh-Serial-Sidecar/commit/96a50032f389f976ba67fb99252357d1609bd2a5) |
+| Collect aircraft positions with an RTL-SDR | [Aircraft Sidecar](WDG-Aircraft-Sidecar/README.md) | [`14e8965`](https://github.com/n30nex/WDG-Aircraft-Sidecar/commit/14e896506e5bf15e762a8aa1f1eebce81a18d0a0) |
+| Submit the newest WiGLE upload from Windows | [WiGLE to WDG](WiGLE-to-WDG-Windows/README.md) | [`6bf0cf8`](https://github.com/n30nex/WiGLE-to-WDG-Windows/commit/6bf0cf847037c52ad3afaea84b3f5f18cab5d4c6) |
+
+Run each project's commands from its own directory. Each has its own
+configuration, license and installation instructions. Existing downloads
+remain at the linked source repositories. Keep existing installations in
+place to retain local credentials, task paths, upload state and data volumes.
+
+With Python 3.12 and pytest installed, run `python -m pytest -q` from the
+repository root to check all four projects offline. CI also builds the two
+firmware matrices, the Windows packages and the aircraft container. These
+checks do not publish releases or deploy services.
+
+## Canadaverse WDG Mesh Sidecar
 
 Open-source MeshCore companion firmware for WDGWars wardrives. Carry one
 supported Heltec beside a Biscuit Pro or another Wi-Fi wardriver: the primary

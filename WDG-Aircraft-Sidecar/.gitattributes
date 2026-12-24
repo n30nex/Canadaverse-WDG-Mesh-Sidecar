@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.patch text eol=lf whitespace=-blank-at-eol,-blank-at-eof
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+windows/GPL-2.0.txt text eol=lf

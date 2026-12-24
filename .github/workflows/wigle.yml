@@ -1,0 +1,78 @@
+name: WiGLE Windows uploader
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: WiGLE-to-WDG-Windows
+
+jobs:
+  test-package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Test
+        run: python -m unittest discover -s tests -v
+
+      - name: Build clean Windows ZIP
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'wigle-to-wdg-windows'
+          $dist = Join-Path $PWD 'dist'
+          New-Item -ItemType Directory -Path $stage, $dist | Out-Null
+          $files = @(
+            '.env.example',
+            'LICENSE',
+            'README.md',
+            'run_dry_test.bat',
+            'run_wigle_to_wdg.bat',
+            'run_wigle_to_wdg_now.bat',
+            'setup_config.bat',
+            'wigle_to_wdg.py'
+          )
+          foreach ($file in $files) {
+            Copy-Item -LiteralPath $file -Destination $stage
+          }
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath (Join-Path $dist 'wigle-to-wdg-windows.zip')
+
+      - name: Verify ZIP allowlist
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zipPath = Join-Path $PWD 'dist\wigle-to-wdg-windows.zip'
+          $zip = [IO.Compression.ZipFile]::OpenRead($zipPath)
+          try {
+            $actual = @($zip.Entries.FullName | Sort-Object)
+            $expected = @(
+              '.env.example',
+              'LICENSE',
+              'README.md',
+              'run_dry_test.bat',
+              'run_wigle_to_wdg.bat',
+              'run_wigle_to_wdg_now.bat',
+              'setup_config.bat',
+              'wigle_to_wdg.py'
+            ) | Sort-Object
+            if (Compare-Object $expected $actual) {
+              throw "ZIP contents differ from the public allowlist: $($actual -join ', ')"
+            }
+          } finally {
+            $zip.Dispose()
+          }
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: wigle-to-wdg-windows-${{ github.sha }}
+          path: WiGLE-to-WDG-Windows/dist/wigle-to-wdg-windows.zip
+          if-no-files-found: error
